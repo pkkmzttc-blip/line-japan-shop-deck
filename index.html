@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINE 日本商品販售社群：擴大經營 × 全自動化營運藍圖 | 台湾向け日本商品販売コミュニティ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-washi: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F2EE;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --line-green: #06C755;
+      --line-green-dark: #05A847;
+      --sage-bg: #ECFDF5;
+      --sage-border: #A7F3D0;
+      --indigo: #1E293B;
+      --indigo-soft: #334155;
+      --coral: #F97316;
+      --coral-bg: #FFF7ED;
+      --coral-border: #FED7AA;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg-washi);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* Language visibility rules */
+    body[data-lang="zh"] .ja { display: none !important; }
+    body[data-lang="ja"] .zh { display: none !important; }
+
+    body[data-lang="bilingual"] .ja {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    body[data-lang="bilingual"] .slide-title .ja {
+      display: block;
+      font-size: 0.54em;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      letter-spacing: 0.01em;
+    }
+    body[data-lang="bilingual"] .slide-subtitle .ja {
+      display: block;
+      font-size: 0.88em;
+      margin-top: 3px;
+    }
+    body[data-lang="bilingual"] .bi-stack .ja {
+      display: block;
+      font-size: 0.88em;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    body[data-lang="bilingual"] .bi-inline .ja::before {
+      content: " / ";
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+
+    body[data-lang="ja"] .slide-title .ja,
+    body[data-lang="ja"] .slide-subtitle .ja,
+    body[data-lang="ja"] .bi-stack .ja {
+      color: inherit;
+      font-size: 1em;
+      font-weight: inherit;
+      margin-top: 0;
+    }
+
+    /* App Shell */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      height: 58px;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line-green);
+      box-shadow: 0 0 0 4px var(--sage-bg);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: var(--indigo);
+    }
+
+    .lang-btn.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--indigo);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: #CBD5E1;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 3px;
+      background: #E2E8F0;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--line-green), #10B981);
+      width: 8.33%;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 28px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1220px;
+      height: 100%;
+      max-height: 760px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      padding: 36px 44px;
+      overflow-y: auto;
+      position: relative;
+      flex-direction: column;
+      animation: slideFade 0.28s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      margin-bottom: 22px;
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--line-green-dark);
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--indigo);
+      letter-spacing: -0.01em;
+    }
+
+    .slide-subtitle {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Bottom Navigation */
+    .bottom-bar {
+      height: 54px;
+      padding: 0 28px;
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .nav-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--indigo);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cover Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF9F6 55%, #ECFDF5 100%);
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .cover-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+    }
+
+    .cover-title {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--indigo);
+      margin-top: 14px;
+    }
+
+    body[data-lang="bilingual"] .cover-title .ja {
+      display: block;
+      font-size: 0.56em;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    .cover-subtitle {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 780px;
+    }
+
+    .pillar-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .pillar-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--line-green);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--line-green-dark);
+      margin-bottom: 4px;
+    }
+
+    .pillar-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+
+    .card-white {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .icon-coral { background: var(--coral-bg); color: var(--coral); border: 1px solid var(--coral-border); }
+    .icon-green { background: var(--sage-bg); color: var(--line-green-dark); border: 1px solid var(--sage-border); }
+    .icon-indigo { background: #F1F5F9; color: var(--indigo); border: 1px solid #CBD5E1; }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* Funnel (Slide 3) */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .funnel-card {
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .funnel-stage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .stage-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .stage-badge.green { background: var(--line-green); }
+    .stage-badge.coral { background: var(--coral); }
+
+    /* Pipeline (Slide 4) */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .pipe-step {
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pipe-step::after {
+      content: "→";
+      position: absolute;
+      right: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--line-green);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(6, 199, 85, 0.3);
+    }
+
+    .pipe-step:last-child::after {
+      display: none;
+    }
+
+    .pipe-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--line-green-dark);
+      margin-bottom: 6px;
+    }
+
+    .pipe-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+
+    .pipe-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Step List (Slides 5, 6, 8) */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-num.green { background: var(--line-green); }
+
+    /* Mockups (Slides 5, 6, 8) */
+    .mockup-frame {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-bubble {
+      background: #E2FBE8;
+      border: 1px solid var(--sage-border);
+      border-radius: 14px 14px 4px 14px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--indigo);
+      margin-bottom: 12px;
+    }
+
+    .product-card-mock {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stock-bar-track {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .stock-bar-fill {
+      height: 100%;
+      width: 53%;
+      background: linear-gradient(90deg, var(--line-green), #10B981);
+      border-radius: 999px;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+
+    .report-table th, .report-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .report-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--coral-bg);
+      color: var(--coral);
+      border: 1px solid var(--coral-border);
+    }
+
+    .risk-badge.ok {
+      background: var(--sage-bg);
+      color: var(--line-green-dark);
+      border-color: var(--sage-border);
+    }
+
+    /* Tier Pyramid (Slide 7) */
+    .tier-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+    }
+
+    .tier-metric {
+      text-align: center;
+      padding-right: 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .tier-pct {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--line-green-dark);
+      line-height: 1.1;
+    }
+
+    .tier-pct.indigo { color: var(--indigo); }
+    .tier-pct.coral { color: var(--coral); }
+
+    .tier-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Comparison Table (Slide 9) */
+    .comp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .comp-table th, .comp-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .comp-table th {
+      background: var(--bg-subtle);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comp-table tr.recommended {
+      background: var(--sage-bg);
+    }
+
+    .rec-pill {
+      display: inline-block;
+      background: var(--line-green);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    /* Roadmap (Slide 10) */
+    .roadmap-card {
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--indigo);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roadmap-card.phase-2 { border-top-color: var(--line-green); }
+    .roadmap-card.phase-3 { border-top-color: var(--coral); }
+
+    .roadmap-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roadmap-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .roadmap-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--line-green-dark);
+      font-weight: 700;
+    }
+
+    .kpi-banner {
+      margin-top: 16px;
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .kpi-highlight {
+      color: #4ADE80;
+      font-weight: 700;
+    }
+
+    /* Closing Actions (Slide 11) */
+    .action-card {
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-num {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--line-green);
+      line-height: 1;
+    }
+
+    .cta-footer {
+      margin-top: 22px;
+      background: linear-gradient(90deg, var(--indigo) 0%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Overview Modal */
+    .overview-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-panel {
+      background: #FFFFFF;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 980px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .overview-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .overview-grid {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .overview-item {
+      border: 1px solid var(--border);
+      background: var(--bg-washi);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .overview-item:hover {
+      border-color: var(--line-green);
+      background: var(--sage-bg);
+    }
+
+    .overview-item.current {
+      border-color: var(--line-green);
+      box-shadow: 0 0 0 2px var(--sage-border);
+      background: #FFFFFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .slide { padding: 24px 22px; }
+      .pillar-strip, .grid-2, .grid-3, .funnel-grid, .split-layout, .pipeline, .overview-grid {
+        grid-template-columns: 1fr;
+      }
+      .pipe-step::after { display: none; }
+      .tier-row { grid-template-columns: 1fr; }
+      .tier-metric { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 10px; }
+      .nav-hint { display: none; }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+      html, body {
+        height: auto;
+        overflow: visible;
+        background: #FFFFFF;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .top-bar, .progress-track, .bottom-bar, .overview-modal {
+        display: none !important;
+      }
+      .deck-shell, .stage {
+        display: block;
+        height: auto;
+        padding: 0;
+        overflow: visible;
+      }
+      .slide {
+        display: flex !important;
+        max-width: none;
+        max-height: none;
+        height: 185mm;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        border: 1px solid #CBD5E1;
+        margin-bottom: 0;
+        overflow: hidden;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body data-lang="bilingual">
+  <div class="deck-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="bi-inline">
+          <span class="zh">LINE 日本商品販售營運藍圖</span>
+          <span class="ja">台湾向け日本商品販売ロードマップ</span>
+        </span>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="Language mode">
+        <button class="lang-btn active" data-set-lang="bilingual">繁體中文 / 日本語 雙語對照</button>
+        <button class="lang-btn" data-set-lang="zh">僅繁體中文</button>
+        <button class="lang-btn" data-set-lang="ja">日本語のみ</button>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="openOverviewBtn" title="Slide Overview">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="bi-inline"><span class="zh">總覽</span><span class="ja">一覧</span></span>
+        </button>
+        <button class="icon-btn" onclick="window.print()" title="Print / Save PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Slides Stage -->
+    <main class="stage">
+      <!-- Slide 1: Cover -->
+      <section class="slide slide-cover active" data-title-zh="封面：擴大經營與全自動化藍圖" data-title-ja="表紙：事業拡大と業務自動化ロードマップ">
+        <svg class="cover-pattern" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="washiGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <circle cx="24" cy="24" r="1.5" fill="#06C755" opacity="0.45" />
+              <path d="M0 48 L48 0" stroke="#CBD5E1" stroke-width="0.6" opacity="0.45" />
+            </pattern>
+          </defs>
+          <rect width="800" height="500" fill="url(#washiGrid)" />
+          <circle cx="710" cy="90" r="160" fill="#06C755" opacity="0.06" />
+          <circle cx="670" cy="430" r="110" fill="#F97316" opacity="0.06" />
+        </svg>
+
+        <div class="cover-content">
+          <div class="slide-kicker bi-inline">
+            <span class="zh">2026 營運升級提案</span>
+            <span class="ja">2026年 オペレーション高度化提案</span>
+          </div>
+          <h1 class="cover-title">
+            <span class="zh">LINE 日本商品販售社群：擴大經營與全自動化營運藍圖</span>
+            <span class="ja">台湾向け日本商品販売コミュニティ：事業拡大と業務自動化ロードマップ</span>
+          </h1>
+          <p class="cover-subtitle bi-stack">
+            <span class="zh">台灣在地日系選物零售升級：從「人工上架、手動統計」進化為「圖片自動上架、預購即時彙整、單品一鍵到貨通知」的高效商模</span>
+            <span class="ja">台湾での日本商品販売を高度化：「手作業の出品・集計」から「画像自動出品・予約自動集計・商品別一斉入荷通知」へ進化</span>
+          </p>
+
+          <div class="pillar-strip">
+            <div class="pillar-pill">
+              <div class="pillar-num">01</div>
+              <div class="pillar-label bi-stack">
+                <span class="zh">快速擴張推廣</span>
+                <span class="ja">集客・拡散戦略</span>
+              </div>
+            </div>
+            <div class="pillar-pill">
+              <div class="pillar-num">02</div>
+              <div class="pillar-label bi-stack">
+                <span class="zh">圖片自動上架</span>
+                <span class="ja">画像AI自動出品</span>
+              </div>
+            </div>
+            <div class="pillar-pill">
+              <div class="pillar-num">03</div>
+              <div class="pillar-label bi-stack">
+                <span class="zh">預購自動彙整</span>
+                <span class="ja">予約数の自動集計</span>
+              </div>
+            </div>
+            <div class="pillar-pill">
+              <div class="pillar-num">04</div>
+              <div class="pillar-label bi-stack">
+                <span class="zh">精準客服通知</span>
+                <span class="ja">顧客対応・一斉通知</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Pain Points -->
+      <section class="slide" data-title-zh="現況痛點與成長瓶頸" data-title-ja="現状の課題と成長ボトルネック">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · PAIN POINTS</div>
+          <h2 class="slide-title">
+            <span class="zh">為什麼社群做越大，營運反而越卡關？</span>
+            <span class="ja">コミュニティが拡大するほど業務が逼迫する4つのボトルネック</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">人工處理已達天花板，必須用「系統化」釋放時間來做選品與推廣</span>
+            <span class="ja">手作業の限界を突破し、仕組み化によって「商品選定・集客」へ注力する時間を創出</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-icon icon-coral">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="card-title bi-inline"><span class="zh">上架耗時</span><span class="ja">出品作業の負担</span></div>
+              <div class="card-text bi-stack">
+                <span class="zh">新品到貨或準備開團時，仍需手動修圖、寫文案、開賣場、標庫存，上架速度慢常錯過最佳銷售時機。</span>
+                <span class="ja">新商品の入荷や販売開始のたびに手動で画像整理・説明文作成・在庫入力を行うため、販売機会を逃しやすい。</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-icon icon-coral">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div class="card-title bi-inline"><span class="zh">統計易錯</span><span class="ja">予約集計のミス</span></div>
+              <div class="card-text bi-stack">
+                <span class="zh">記事本「+1」喊單分散在各貼文，人工抄寫進 Excel 容易漏單、算錯數量，進貨與配貨清單難即時更新。</span>
+                <span class="ja">投稿ごとの「+1」コメントを手動集計するため、注文漏れや発注・配分数の計算ミスが発生しやすい。</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-icon icon-coral">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="card-title bi-inline"><span class="zh">客服重複</span><span class="ja">問い合わせ対応の重複</span></div>
+              <div class="card-text bi-stack">
+                <span class="zh">「還有嗎？」「何時到貨？」「運費怎麼算？」重複問題佔據 70% 回覆時間。</span>
+                <span class="ja">「在庫は？」「いつ届く？」「送料は？」といった定型質問が対応時間の7割を占有。</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-icon icon-coral">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <div class="card-title bi-inline"><span class="zh">通知低效</span><span class="ja">入荷通知の非効率</span></div>
+              <div class="card-text bi-stack">
+                <span class="zh">現貨補貨或預購商品分批到倉，只能逐一私訊或全群洗版廣播，既耗時又造成未訂購客人的打擾。</span>
+                <span class="ja">予約商品や再入荷品が分納で届くたび個別連絡または全体配信となり、工数増と未購入客へのノイズを招く。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Growth Funnel -->
+      <section class="slide" data-title-zh="擴大經營與快速推廣策略" data-title-ja="事業拡大と高速プロモーション戦略">
+        <div class="slide-header">
+          <div class="slide-kicker">03 · GROWTH FUNNEL</div>
+          <h2 class="slide-title">
+            <span class="zh">擴大經營與快速推廣：三層漏斗成長飛輪</span>
+            <span class="ja">事業拡大と高速プロモーション：3段階グロース・ファネル</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">結合公域短影音爆量曝光 + 私域 LINE 社群高轉換留存</span>
+            <span class="ja">SNSでの認知拡大と、LINEコミュニティでの高転換リピートを連動</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="funnel-grid">
+            <div class="funnel-card">
+              <div class="funnel-stage">
+                <span class="stage-badge">STAGE 1 · TRAFFIC</span>
+                <span style="font-size:18px;font-weight:700;color:#CBD5E1;">01</span>
+              </div>
+              <div class="card-title bi-stack">
+                <span class="zh">公域快速引流</span>
+                <span class="ja">SNSからの高速集客</span>
+              </div>
+              <div class="card-text bi-stack" style="margin-top:6px;">
+                <span class="zh"><strong>IG Reels / Threads / 小紅書</strong>：日本藥妝・限定零食・開箱實測 15 秒短影音，文末導流「留言關鍵字領專屬賣場／優惠碼」。</span>
+                <span class="ja"><strong>IG Reels / Threads</strong>：日本限定アイテムや開封レビューの15秒ショート動画で興味喚起し、キーワード返信でLINEへ誘導。</span>
+              </div>
+            </div>
+
+            <div class="funnel-card">
+              <div class="funnel-stage">
+                <span class="stage-badge green">STAGE 2 · RETENTION</span>
+                <span style="font-size:18px;font-weight:700;color:#A7F3D0;">02</span>
+              </div>
+              <div class="card-title bi-stack">
+                <span class="zh">雙軌私域承接</span>
+                <span class="ja">OpenChat × 公式アカウントの二段構え</span>
+              </div>
+              <div class="card-text bi-stack" style="margin-top:6px;">
+                <span class="zh"><strong>LINE 社群 (OpenChat)</strong> 營造熱鬧搶購氛圍與口碑互動；<strong>LINE 官方帳號 (OA)</strong> 負責下單、付款、查單與精準推播。</span>
+                <span class="ja"><strong>LINEオープンチャット</strong>で賑わいと購買熱量を醸成し、<strong>LINE公式アカウント</strong>で注文・決済・個別通知を一元管理。</span>
+              </div>
+            </div>
+
+            <div class="funnel-card">
+              <div class="funnel-stage">
+                <span class="stage-badge coral">STAGE 3 · VIRAL</span>
+                <span style="font-size:18px;font-weight:700;color:#FED7AA;">03</span>
+              </div>
+              <div class="card-title bi-stack">
+                <span class="zh">病毒式裂變推廣</span>
+                <span class="ja">紹介・口コミによる拡散施策</span>
+              </div>
+              <div class="card-text bi-stack" style="margin-top:6px;">
+                <span class="zh"><strong>MGM 好友推薦禮</strong>（邀 3 位好友入群送免運券或 50 元購物金）＋ <strong>團購階梯解鎖</strong>（滿 20 件全團折價，激勵團員主動拉人）。</span>
+                <span class="ja"><strong>友達紹介キャンペーン</strong>（3名紹介で送料無料クーポン）＋ <strong>共同購入ステップ割引</strong>（累計20個達成で全員割引）。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: End-to-End Automated Workflow -->
+      <section class="slide" data-title-zh="全自動化營運流程總覽" data-title-ja="エンドツーエンド自動化フロー">
+        <div class="slide-header">
+          <div class="slide-kicker">04 · AUTOMATION PIPELINE</div>
+          <h2 class="slide-title">
+            <span class="zh">全自動化營運藍圖：從商品拍照上架到台灣到貨通知</span>
+            <span class="ja">エンドツーエンド自動化フロー：商品登録から入荷通知まで</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">串接網站、AI 辨識與 LINE 官方帳號，打造 24 小時自動運轉的日本商品銷售引擎</span>
+            <span class="ja">ECサイト・AI画像認識・LINE公式アカウントを連携し、24時間稼働する日本商品販売エンジンを構築</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="pipeline">
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 01</div>
+              <div class="pipe-title bi-stack"><span class="zh">拍照上傳</span><span class="ja">商品撮影・投稿</span></div>
+              <div class="pipe-desc bi-stack">
+                <span class="zh">營運人員於內部群組貼上商品照＋簡易備註（台幣售價／庫存或預購上限）</span>
+                <span class="ja">担当者が社内管理チャットへ商品写真とメモ（販売価格・在庫／予約上限）を送信</span>
+              </div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 02</div>
+              <div class="pipe-title bi-stack"><span class="zh">AI 自動上架</span><span class="ja">AI自動出品</span></div>
+              <div class="pipe-desc bi-stack">
+                <span class="zh">AI 辨識品名與規格，自動生成文案、檢核售價並同步上架網站與標示剩餘庫存</span>
+                <span class="ja">AIが商品名・規格を抽出し、説明文生成・価格チェック・在庫数付きで自動出品</span>
+              </div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 03</div>
+              <div class="pipe-title bi-stack"><span class="zh">預購自動彙整</span><span class="ja">予約の自動集計</span></div>
+              <div class="pipe-desc bi-stack">
+                <span class="zh">顧客點擊連結或留言「+1」下單，系統即時扣除庫存並自動彙整成進貨／配貨總表</span>
+                <span class="ja">顧客のLIFF注文や「+1」を検知し、在庫を即時減算して発注・配分リストを自動更新</span>
+              </div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 04</div>
+              <div class="pipe-title bi-stack"><span class="zh">智慧客服回覆</span><span class="ja">高速カスタマー対応</span></div>
+              <div class="pipe-desc bi-stack">
+                <span class="zh">關鍵字選單＋AI 客服即時解答運費、尺寸與訂單進度，複雜問題才轉人工</span>
+                <span class="ja">キーワード応答＋AIチャットが定型質問を即答し、複雑な案件のみ有人対応へ</span>
+              </div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 05</div>
+              <div class="pipe-title bi-stack"><span class="zh">單品到貨廣播</span><span class="ja">商品別一斉入荷通知</span></div>
+              <div class="pipe-desc bi-stack">
+                <span class="zh">商品到倉後於後台點選「已到貨」，系統僅針對「有買該商品的顧客」一鍵發送通知</span>
+                <span class="ja">入荷ステータス更新だけで、該当商品の購入者のみへLINEで一斉通知を配信</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Deep Dive 1 — Photo to Listing -->
+      <section class="slide" data-title-zh="深度解析 1：貼圖自動上架與庫存標示" data-title-ja="詳細 1：画像投稿で自動出品＆在庫表示">
+        <div class="slide-header">
+          <div class="slide-kicker">05 · DEEP DIVE 1</div>
+          <h2 class="slide-title">
+            <span class="zh">串接網站：貼上圖片即自動整理上架、即時標示庫存</span>
+            <span class="ja">EC連携：画像投稿だけで自動整理・出品＆在庫数リアルタイム表示</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">台灣營運團隊只需專心選品與行銷，上架排版與庫存控管全交給系統</span>
+            <span class="ja">台湾の運営チームは商品選定と販売促進に集中。商品登録と在庫管理はシステムが完全自動化</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-layout">
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num green">1</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>圖片觸發</strong>：在內部營運／商品上架群組傳送商品照片，附上一行簡碼（如：<code>NT$ 490 / 限量 15</code>）。</span>
+                  <span class="ja"><strong>画像トリガー</strong>：社内運営・出品管理トークルームへ写真と簡易メモ（例：<code>NT$ 490 / 限定15点</code>）を送信。</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num green">2</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>AI 視覺辨識</strong>：AI 自動讀取包裝日文、翻譯繁中品名、撰寫吸睛賣點文案，並自動核對售價與毛利區間。</span>
+                  <span class="ja"><strong>AI画像解析 (Vision OCR)</strong>：AIがパッケージの日本語を読み取り、商品名・紹介文を自動生成し価格妥当性をチェック。</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num green">3</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>同步上架網站</strong>：透過 API 自動建立網站商品頁（含商品圖、規格選項、剩餘數量進度條）。</span>
+                  <span class="ja"><strong>ECサイトへ自動登録</strong>：API経由でECサイト（またはLIFF）へ自動出品し、残在庫バーを表示。</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num green">4</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>回傳推播卡片</strong>：自動回傳精美的 LINE Flex Message 商品卡，確認無誤後一鍵發布至顧客銷售群組。</span>
+                  <span class="ja"><strong>販売カードを自動生成</strong>：リッチなLINE商品カードを自動返却し、確認後ワンタップで顧客グループへ配信。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mockup-frame">
+              <div class="mockup-header">
+                <span>LIVE PREVIEW · AUTO LISTING</span>
+                <span style="color:var(--line-green-dark);">● AI Synced</span>
+              </div>
+              <div class="chat-bubble">
+                <strong>Staff (內部群組):</strong> 📷 [matcha_cookie.jpg]<br/>
+                <code>NT$ 490 / 限量 15</code>
+              </div>
+              <div style="text-align:center;color:var(--line-green-dark);font-size:12px;font-weight:700;margin-bottom:10px;">
+                ↓ AI Vision OCR + Price Guardrail (3 sec) ↓
+              </div>
+              <div class="product-card-mock">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                  <div>
+                    <div style="font-size:14px;font-weight:700;color:var(--indigo);" class="bi-stack">
+                      <span class="zh">京都限定・宇治抹茶夾心餅乾 (12入)</span>
+                      <span class="ja">京都限定・宇治抹茶ラングドシャ (12枚入)</span>
+                    </div>
+                    <div style="font-size:18px;font-weight:700;color:var(--line-green-dark);margin-top:4px;">NT$ 490</div>
+                  </div>
+                  <span class="risk-badge ok">IN STOCK</span>
+                </div>
+                <div class="stock-bar-track"><div class="stock-bar-fill"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);">
+                  <span class="bi-inline"><span class="zh">剩餘 8 / 15 件</span><span class="ja">残り 8 / 15 点</span></span>
+                  <span style="color:var(--coral);font-weight:700;">🔥 7 sold</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Deep Dive 2 — Cross-Room Auto-Listing Bot & Foolproofing -->
+      <section class="slide" data-title-zh="深度解析 2：跨聊天室自動上架機器人與防呆機制" data-title-ja="詳細 2：別トークルーム連携・自動出品ボットとミス防止設計">
+        <div class="slide-header" style="margin-bottom:16px;">
+          <div class="slide-kicker">06 · DEEP DIVE 2 · GUARDRAILS</div>
+          <h2 class="slide-title">
+            <span class="zh">跨聊天室自動上架機器人與防呆機制</span>
+            <span class="ja">別トークルーム連携・自動出品ボットとミス防止設計</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">內部營運群與顧客銷售群完全隔離，搭配 4 重防呆檢核，徹底杜絕打錯價格與數量</span>
+            <span class="ja">社内運営チャットと顧客販売グループを完全分離し、4重のミス防止機能で価格・数量の誤入力を徹底ブロック</span>
+          </p>
+        </div>
+
+        <div class="slide-body" style="gap:14px;justify-content:flex-start;">
+          <!-- Two-Room Bridge Flow -->
+          <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;">
+            <div class="card" style="padding:12px 14px;border-left:4px solid var(--indigo);">
+              <div style="font-size:11px;font-weight:700;color:var(--indigo);margin-bottom:4px;">ROOM A · INTERNAL</div>
+              <div class="card-title bi-stack" style="font-size:14px;margin-bottom:4px;">
+                <span class="zh">內部營運／商品上架群組</span>
+                <span class="ja">社内運営・出品管理トークルーム</span>
+              </div>
+              <div class="card-text bi-stack" style="font-size:12px;line-height:1.45;">
+                <span class="zh">營運人員貼上商品照、輸入台幣售價與現貨／預購上限（或由 AI OCR 讀取包裝規格）</span>
+                <span class="ja">担当者が商品写真・台湾ドル販売価格・在庫／予約上限を送信（AI OCRで商品情報を自動読取）</span>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:center;color:var(--line-green-dark);font-weight:700;font-size:18px;">→</div>
+
+            <div class="card" style="padding:12px 14px;border-left:4px solid var(--coral);background:var(--coral-bg);border-color:var(--coral-border);">
+              <div style="font-size:11px;font-weight:700;color:var(--coral);margin-bottom:4px;">BOT · DRAFT &amp; CHECK</div>
+              <div class="card-title bi-stack" style="font-size:14px;margin-bottom:4px;">
+                <span class="zh">解析檢核＋預覽草稿卡</span>
+                <span class="ja">自動チェック＆プレビュー確認</span>
+              </div>
+              <div class="card-text bi-stack" style="font-size:12px;line-height:1.45;">
+                <span class="zh">執行售價區間與毛利防呆檢核、整理規格文案，回傳「上架預覽卡」等待人工確認</span>
+                <span class="ja">価格レンジ・粗利チェックと説明文生成を実行し、「出品プレビューカード」で最終確認</span>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:center;color:var(--line-green-dark);font-weight:700;font-size:18px;">→</div>
+
+            <div class="card" style="padding:12px 14px;border-left:4px solid var(--line-green);background:var(--sage-bg);border-color:var(--sage-border);">
+              <div style="font-size:11px;font-weight:700;color:var(--line-green-dark);margin-bottom:4px;">ROOM B · CUSTOMER + WEB</div>
+              <div class="card-title bi-stack" style="font-size:14px;margin-bottom:4px;">
+                <span class="zh">顧客銷售群組＋官網同步</span>
+                <span class="ja">顧客販売グループ＆EC同時公開</span>
+              </div>
+              <div class="card-text bi-stack" style="font-size:12px;line-height:1.45;">
+                <span class="zh">點選【確認發布】後，自動推播至顧客銷售群組／LINE 官方帳號並同步更新官網商品頁</span>
+                <span class="ja">【確認して公開】タップ後、顧客販売グループ／LINE公式アカウントへ自動配信しECサイトも即時更新</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Foolproofing Guardrails -->
+          <div class="grid-2" style="gap:12px;">
+            <div class="card-white" style="padding:14px 16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div class="card-title bi-inline" style="font-size:14.5px;margin-bottom:0;">
+                  <span class="zh">① 價格合理性與毛利檢核</span>
+                  <span class="ja">価格妥当性・粗利チェック</span>
+                </div>
+                <span class="risk-badge">PRICE GUARD</span>
+              </div>
+              <div class="card-text bi-stack" style="font-size:12.5px;line-height:1.5;">
+                <span class="zh">檢核售價合理區間與成本／毛利防呆；若多打一個 0（如 NT$390 誤植為 NT$3900）、低於成本或低於預設毛利，立即紅字警示並鎖定發布。</span>
+                <span class="ja">販売価格の妥当性・原価／粗利を自動チェック。桁間違い（NT$390をNT$3900と誤入力）や原価・粗利割れ時は赤字警告し公開をロック。</span>
+              </div>
+            </div>
+
+            <div class="card-white" style="padding:14px 16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div class="card-title bi-inline" style="font-size:14.5px;margin-bottom:0;">
+                  <span class="zh">② 數量上下限檢核</span>
+                  <span class="ja">数量の上下限バリデーション</span>
+                </div>
+                <span class="risk-badge">QTY GUARD</span>
+              </div>
+              <div class="card-text bi-stack" style="font-size:12.5px;line-height:1.5;">
+                <span class="zh">限制單品上架數量範圍（例：1–99 件），避免誤植成 1000 或 0；若為「限量／預購」須明確點選標籤方可送出。</span>
+                <span class="ja">1商品の出品数を1〜99点に制限し「1000」や「0」の誤入力を防止。「限定／予約」品は専用タグ選択を必須化。</span>
+              </div>
+            </div>
+
+            <div class="card-white" style="padding:14px 16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div class="card-title bi-inline" style="font-size:14.5px;margin-bottom:0;">
+                  <span class="zh">③ Flex Message 草稿雙重確認</span>
+                  <span class="ja">プレビューカード二重確認</span>
+                </div>
+                <span class="risk-badge ok">2-STEP CONFIRM</span>
+              </div>
+              <div class="card-text bi-stack" style="font-size:12.5px;line-height:1.5;">
+                <span class="zh">發布前必經預覽卡核對品名、台幣售價、庫存／預購數量與規格，提供【確認發布】【修改內容】【取消】按鈕，未確認絕不外流。</span>
+                <span class="ja">公開前に商品名・販売価格・在庫／予約数・規格をプレビュー確認。【確認して公開】【修正】【キャンセル】ボタンで未承認配信を遮断。</span>
+              </div>
+            </div>
+
+            <div class="card-white" style="padding:14px 16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div class="card-title bi-inline" style="font-size:14.5px;margin-bottom:0;">
+                  <span class="zh">④ 一鍵撤回／即時修正同步</span>
+                  <span class="ja">ワンタップ修正・即時同期</span>
+                </div>
+                <span class="risk-badge ok">SYNC RECALL</span>
+              </div>
+              <div class="card-text bi-stack" style="font-size:12.5px;line-height:1.5;">
+                <span class="zh">萬一上架後發現異常，在內部群組點選「修正價格／庫存」，機器人自動更新網站並於顧客群發布更正公告。</span>
+                <span class="ja">公開後にミスに気づいても、社内チャットで「価格・在庫修正」を押すだけでECサイト更新と顧客群への訂正案内を自動同期。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Deep Dive 3 — Pre-Order Tally -->
+      <section class="slide" data-title-zh="深度解析 3：預購數量自動整理與進貨／配貨報表" data-title-ja="詳細 3：予約注文の自動集計と仕入れ・発注・配分レポート">
+        <div class="slide-header">
+          <div class="slide-kicker">07 · DEEP DIVE 3</div>
+          <h2 class="slide-title">
+            <span class="zh">預購數量自動整理與進貨／配貨統計回報</span>
+            <span class="ja">予約注文の自動集計と仕入れ・発注・配分レポート</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">告別手動對帳與漏單，隨時掌握各 SKU 的精準進貨、補貨與配貨數量</span>
+            <span class="ja">手動集計や注文漏れをゼロにし、SKUごとの正確な仕入れ・補充・配分数をリアルタイム把握</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-layout">
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>雙模式收單</strong>：支援「LIFF 迷你網頁點選下單（推薦，零格式錯誤）」與「貼文 +1 關鍵字自動抓取」。</span>
+                  <span class="ja"><strong>2つの受注ルート</strong>：「LIFFミニアプリ注文（推奨・入力ミスゼロ）」と「+1コメント自動取得」の両対応。</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>自動彙整分表</strong>：每筆訂單自動寫入雲端總表，同步產出「依 SKU 彙整（供進貨／補貨叫貨）」與「依顧客彙整（供倉庫配貨出貨）」。</span>
+                  <span class="ja"><strong>自動データベース化</strong>：注文データを自動記録し、「SKU別集計（仕入れ・発注用）」と「顧客別集計（配分・発送用）」を即時生成。</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>定時自動回報</strong>：每日 21:00 或結單瞬間，Bot 自動推播進貨／補貨與配貨統計報表給營運團隊或供應商窗口。</span>
+                  <span class="ja"><strong>定時レポート配信</strong>：毎日定時または締切時に、Botが仕入れ・発注・配分レポートを運営チームへ自動通知。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mockup-frame">
+              <div class="mockup-header">
+                <span class="bi-inline"><span class="zh">每日 21:00 進貨／配貨統計日報</span><span class="ja">毎日21:00 仕入れ・配分自動レポート</span></span>
+                <span style="color:var(--line-green-dark);">LINE Bot</span>
+              </div>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th><span class="bi-inline"><span class="zh">商品</span><span class="ja">商品名</span></span></th>
+                    <th><span class="bi-inline"><span class="zh">預購數</span><span class="ja">予約数</span></span></th>
+                    <th><span class="bi-inline"><span class="zh">狀態</span><span class="ja">状態</span></span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>A01</code></td>
+                    <td><span class="bi-inline"><span class="zh">抹茶夾心餅</span><span class="ja">抹茶クッキー</span></span></td>
+                    <td><strong>24</strong></td>
+                    <td><span class="risk-badge">需緊急補貨</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>B04</code></td>
+                    <td><span class="bi-inline"><span class="zh">藥妝防曬乳</span><span class="ja">日焼け止め</span></span></td>
+                    <td><strong>18</strong></td>
+                    <td><span class="risk-badge ok">正常叫貨</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>C09</code></td>
+                    <td><span class="bi-inline"><span class="zh">限定保溫杯</span><span class="ja">限定ボトル</span></span></td>
+                    <td><strong>12</strong></td>
+                    <td><span class="risk-badge ok">正常叫貨</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Deep Dive 4 — Customer Q&A -->
+      <section class="slide" data-title-zh="深度解析 4：快速回覆顧客問題機制" data-title-ja="詳細 4：顧客問い合わせの高速対応">
+        <div class="slide-header">
+          <div class="slide-kicker">08 · DEEP DIVE 4</div>
+          <h2 class="slide-title">
+            <span class="zh">快速回覆各顧客問題：三層智慧客服分流</span>
+            <span class="ja">顧客問い合わせの高速対応：3段階スマートサポート体制</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">80% 常見問題 3 秒內自動秒回，人力專注處理高價值成交諮詢</span>
+            <span class="ja">定型質問の80%を3秒以内に自動回答し、スタッフは重要顧客の対応に専念</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="tier-stack">
+            <div class="tier-row">
+              <div class="tier-metric">
+                <div class="tier-pct">50%</div>
+                <div class="tier-tag">LEVEL 1 · INSTANT</div>
+              </div>
+              <div>
+                <div class="card-title bi-inline"><span class="zh">圖文選單＋快捷回覆模板</span><span class="ja">リッチメニュー＆定型クイック返信</span></div>
+                <div class="card-text bi-stack">
+                  <span class="zh">顧客點選「查我的訂單」「運費與寄送說明」「匯款帳號」，系統秒回個人專屬資訊。</span>
+                  <span class="ja">「注文確認」「送料・配送」「振込先」をタップするだけで、顧客ごとの最新情報を即時表示。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier-row">
+              <div class="tier-metric">
+                <div class="tier-pct indigo">30%</div>
+                <div class="tier-tag">LEVEL 2 · AI FAQ</div>
+              </div>
+              <div>
+                <div class="card-title bi-inline"><span class="zh">AI 商品知識庫助理</span><span class="ja">AI FAQアシスタント</span></div>
+                <div class="card-text bi-stack">
+                  <span class="zh">讀取已上架商品資料庫，自動回答「這款有附紙袋嗎？」「效期大概多久？」「滿多少免運？」。</span>
+                  <span class="ja">商品DBを参照し「賞味期限は？」「サイズ感は？」「送料無料ラインは？」などの質問へ自然言語で回答。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier-row">
+              <div class="tier-metric">
+                <div class="tier-pct coral">20%</div>
+                <div class="tier-tag">LEVEL 3 · HUMAN</div>
+              </div>
+              <div>
+                <div class="card-title bi-inline"><span class="zh">一對一人工客服（附帶訂單側邊欄）</span><span class="ja">有人チャット（注文履歴連携）</span></div>
+                <div class="card-text bi-stack">
+                  <span class="zh">客訴、改單或大宗／特殊訂購需求自動標記轉人工，客服畫面直接顯示該客人的歷史消費與未到貨清單。</span>
+                  <span class="ja">変更依頼や個別相談のみ有人対応へエスカレーション。顧客の注文履歴を見ながら即座に回答可能。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Deep Dive 5 — Batch Arrival Notification -->
+      <section class="slide" data-title-zh="深度解析 5：單品到貨一鍵通知" data-title-ja="詳細 5：特定商品の購入者へ一斉入荷通知">
+        <div class="slide-header">
+          <div class="slide-kicker">09 · DEEP DIVE 5</div>
+          <h2 class="slide-title">
+            <span class="zh">針對單一商品，一鍵通知所有訂購顧客</span>
+            <span class="ja">特定商品の購入者のみへ、ワンクリックで一斉入荷通知</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">精準分眾不洗版，大幅提升顧客滿意度與補款取貨率</span>
+            <span class="ja">ターゲットを絞った配信でノイズを排除し、顧客満足度と決済・受取率を向上</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-layout">
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num green">1</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>下單即自動貼標</strong>：顧客訂購「商品 X」時，系統自動在 LINE OA 幫他貼上專屬標籤（如 <code>買_202605_抹茶餅</code>）。</span>
+                  <span class="ja"><strong>注文時の自動タグ付け</strong>：顧客が「商品X」を予約した時点で、LINE上に商品別タグ（例：<code>購入_202605_抹茶</code>）を自動付与。</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num green">2</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>一鍵篩選受眾</strong>：貨品到倉後，管理者只需在後台把「商品 X」狀態改為 <code>已到貨</code>，系統自動鎖定對應受眾。</span>
+                  <span class="ja"><strong>ワンクリック対象抽出</strong>：商品が倉庫に入荷したら、管理画面で商品Xを「入荷済」に変更するだけで対象者を自動抽出。</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num green">3</div>
+                <div class="card-text bi-stack">
+                  <span class="zh"><strong>個人化批次發送</strong>：僅針對 24 位訂購者發送專屬通知，不打擾其他 2,000 名未購買群友。</span>
+                  <span class="ja"><strong>パーソナライズ一斉配信</strong>：該当する24名の購入者のみへ個別名義で一斉送信（未購入者へは通知しない）。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mockup-frame">
+              <div class="mockup-header">
+                <span>TAG FILTER: <code>#SKU-A01</code></span>
+                <span style="color:var(--line-green-dark);">24 / 2,000 users</span>
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:14px;font-size:11.5px;">
+                <span style="flex:1;background:var(--sage-bg);border:1px solid var(--sage-border);color:var(--line-green-dark);padding:6px 10px;border-radius:8px;font-weight:700;text-align:center;">✓ 24 Buyers Notified</span>
+                <span style="flex:1;background:#F1F5F9;border:1px solid #CBD5E1;color:var(--text-muted);padding:6px 10px;border-radius:8px;text-align:center;">✕ 1,976 Undisturbed</span>
+              </div>
+              <div class="chat-bubble" style="background:#FFFFFF;border:1px solid var(--border);border-left:4px solid var(--line-green);">
+                <div style="font-size:11px;color:var(--line-green-dark);font-weight:700;margin-bottom:6px;">LINE OFFICIAL ACCOUNT · PUSH</div>
+                <div class="bi-stack" style="font-size:13px;line-height:1.6;">
+                  <span class="zh">Hi [姓名]，您預購的<strong>【京都宇治抹茶餅 x2】</strong>已到貨！將於 24 小時內寄出，點此確認收件資訊。</span>
+                  <span class="ja">[お名前]様、ご予約の<strong>【京都宇治抹茶クッキー×2】</strong>が入荷しました！24時間以内に発送いたします。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: Architecture Comparison -->
+      <section class="slide" data-title-zh="系統方案與建置架構比較" data-title-ja="導入ソリューション・構成比較">
+        <div class="slide-header">
+          <div class="slide-kicker">10 · ARCHITECTURE</div>
+          <h2 class="slide-title">
+            <span class="zh">技術架構與工具選型比較</span>
+            <span class="ja">導入ソリューション・システム構成の比較</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">依目前單量與預算，選擇最省力且具擴充性的落地路徑</span>
+            <span class="ja">現在の注文規模と予算に合わせ、最小工数で拡張性の高い構成を選定</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th style="width:24%;"><span class="bi-inline"><span class="zh">方案</span><span class="ja">構成案</span></span></th>
+                <th style="width:28%;"><span class="bi-inline"><span class="zh">優勢</span><span class="ja">メリット</span></span></th>
+                <th style="width:22%;"><span class="bi-inline"><span class="zh">限制</span><span class="ja">注意点</span></span></th>
+                <th style="width:14%;"><span class="bi-inline"><span class="zh">預估成本</span><span class="ja">費用目安</span></span></th>
+                <th style="width:12%;"><span class="bi-inline"><span class="zh">適合階段</span><span class="ja">推奨フェーズ</span></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh"><strong>方案 A：現成團購系統</strong><br/>Buy+1 / 愛+1 / Shopline</span>
+                    <span class="ja"><strong>案A：既製グループ購入ツール</strong><br/>Buy+1 等</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh">上線最快（1 週）、內建 +1 整單與金流物流</span>
+                    <span class="ja">導入が最速（1週間）、決済・配送連携済</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh">圖片 AI 自動上架與高度客製通知較受限</span>
+                    <span class="ja">画像AI出品や柔軟な自動化に制限あり</span>
+                  </div>
+                </td>
+                <td>NT$ 2,000–5,000/月<br/><span style="font-size:11.5px;color:var(--text-muted);">約 ¥10k–25k</span></td>
+                <td><div class="bi-stack"><span class="zh">起步驗證期</span><span class="ja">立ち上げ期</span></div></td>
+              </tr>
+              <tr class="recommended">
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh"><strong>方案 B：低程式碼自動化引擎</strong><br/>Make/n8n + LINE OA/LIFF + AI</span>
+                    <span class="ja"><strong>案B：ローコード自動化</strong><br/>Make/n8n + LINE OA/LIFF + AI</span>
+                  </div>
+                  <span class="rec-pill bi-inline"><span class="zh">★ 推薦</span><span class="ja">★ 推奨</span></span>
+                </td>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh">完美實現「貼圖自動上架＋AI 寫文案＋單品一鍵通知」，彈性極高、月費極低</span>
+                    <span class="ja">画像AI出品・自動集計・商品別一斉通知を低コストで完全実現</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh">需一次性建置串接流程（約 2–3 週）</span>
+                    <span class="ja">初期フロー構築が必要（約2〜3週間）</span>
+                  </div>
+                </td>
+                <td><strong>NT$ 1,000–2,500/月</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">約 ¥5k–12k</span></td>
+                <td><div class="bi-stack"><span class="zh">成長高毛利期</span><span class="ja">成長・効率化期</span></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh"><strong>方案 C：品牌獨立官網</strong><br/>Shopify / 自建 + LINE 串接</span>
+                    <span class="ja"><strong>案C：自社ECサイト＋連携</strong><br/>Shopify 等</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh">品牌形象最強、會員點數與 SEO 資產完全自主</span>
+                    <span class="ja">ブランド資産の蓄積・会員基盤の完全自社化</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="bi-stack">
+                    <span class="zh">建置成本與維護門檻最高</span>
+                    <span class="ja">初期開発費と運用コストが最も高い</span>
+                  </div>
+                </td>
+                <td>初期 NT$ 10 萬+<br/><span style="font-size:11.5px;color:var(--text-muted);">約 ¥50万〜</span></td>
+                <td><div class="bi-stack"><span class="zh">規模品牌期</span><span class="ja">大規模展開期</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Slide 11: 30-60-90 Day Roadmap -->
+      <section class="slide" data-title-zh="30-60-90 天落地路線圖" data-title-ja="30・60・90日 導入ロードマップ">
+        <div class="slide-header">
+          <div class="slide-kicker">11 · ROADMAP</div>
+          <h2 class="slide-title">
+            <span class="zh">30-60-90 天分階段落地路線圖</span>
+            <span class="ja">30・60・90日 段階的導入ロードマップ</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">先跑通核心自動化止血，再啟動大規模推廣放大營收</span>
+            <span class="ja">まず業務自動化でボトルネックを解消し、その後プロモーションで売上を最大化</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="roadmap-card">
+              <div style="font-size:12px;font-weight:700;color:var(--indigo);">DAY 1 – 30</div>
+              <div class="card-title bi-stack" style="margin-top:4px;">
+                <span class="zh">地基建置與自動化上線</span>
+                <span class="ja">基盤構築・自動化リリース</span>
+              </div>
+              <ul class="roadmap-list">
+                <li class="bi-stack"><span class="zh">建立 LINE OA 帳號架構、圖文選單與 L1 快捷客服</span><span class="ja">LINE公式アカウント整備・リッチメニュー・定型応答の構築</span></li>
+                <li class="bi-stack"><span class="zh">串接「貼圖 → AI 辨識 → 網站上架與庫存顯示」</span><span class="ja">「画像投稿→AI解析→自動出品・在庫表示」フローの連携</span></li>
+                <li class="bi-stack"><span class="zh">導入預購自動彙整表與進貨／配貨統計日報</span><span class="ja">予約自動集計シートと日次仕入れ・配分レポートの稼働</span></li>
+              </ul>
+            </div>
+
+            <div class="roadmap-card phase-2">
+              <div style="font-size:12px;font-weight:700;color:var(--line-green-dark);">DAY 31 – 60</div>
+              <div class="card-title bi-stack" style="margin-top:4px;">
+                <span class="zh">精準通知與客服升級</span>
+                <span class="ja">通知高度化・CS強化</span>
+              </div>
+              <ul class="roadmap-list">
+                <li class="bi-stack"><span class="zh">上線「商品標籤自動貼標」與「單品到貨一鍵通知」</span><span class="ja">商品別自動タグ付け＆ワンクリック入荷一斉通知の実装</span></li>
+                <li class="bi-stack"><span class="zh">導入 AI 商品知識庫客服，降低 70% 人工回覆時間</span><span class="ja">AI FAQチャット導入により有人対応工数を70%削減</span></li>
+                <li class="bi-stack"><span class="zh">內部測試一次完整新品開賣／預購全流程並優化體驗</span><span class="ja">新商品販売・予約キャンペーンで全工程をテスト運用しUXを改善</span></li>
+              </ul>
+            </div>
+
+            <div class="roadmap-card phase-3">
+              <div style="font-size:12px;font-weight:700;color:var(--coral);">DAY 61 – 90</div>
+              <div class="card-title bi-stack" style="margin-top:4px;">
+                <span class="zh">全面擴張與流量倍增</span>
+                <span class="ja">集客拡大・売上スケール</span>
+              </div>
+              <ul class="roadmap-list">
+                <li class="bi-stack"><span class="zh">啟動 IG Reels / Threads 短影音導流＋MGM 好友推薦</span><span class="ja">IG Reels / Threads集客と友達紹介キャンペーンを本格展開</span></li>
+                <li class="bi-stack"><span class="zh">導入 VIP 分級制度與復購提醒，拉升客單價</span><span class="ja">VIPランク制度・リピート通知でLTVと客単価を最大化</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="kpi-banner">
+            <div class="bi-stack">
+              <span class="zh"><strong>90 天預期成效目標</strong>：月訂單量成長 <span class="kpi-highlight">2–3 倍</span> ｜ 單筆人工處理時間減少 <span class="kpi-highlight">80%</span></span>
+              <span class="ja"><strong>90日後の目標KPI</strong>：月間注文件数 <span class="kpi-highlight">2〜3倍</span> ｜ 1件あたり処理工数 <span class="kpi-highlight">80%削減</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: Next Steps -->
+      <section class="slide" data-title-zh="下一步行動與啟動清單" data-title-ja="ネクストステップ：今週のアクション">
+        <div class="slide-header">
+          <div class="slide-kicker">12 · NEXT STEPS</div>
+          <h2 class="slide-title">
+            <span class="zh">立即啟動：本週 3 項關鍵決策</span>
+            <span class="ja">ネクストステップ：今週決定すべき3つのアクション</span>
+          </h2>
+          <p class="slide-subtitle">
+            <span class="zh">確認方向後，最快 2 週內即可完成首版自動化原型上線</span>
+            <span class="ja">方針決定後、最短2週間で自動化プロトタイプの稼働が可能</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="action-card">
+              <div class="action-num">01</div>
+              <div class="card-title bi-stack">
+                <span class="zh">選定系統架構</span>
+                <span class="ja">システム構成の確定</span>
+              </div>
+              <div class="card-text bi-stack">
+                <span class="zh">確認採用「方案 B（Make/n8n + LINE OA/LIFF + AI）」或搭配現有電商網站串接。</span>
+                <span class="ja">「案B（ローコード自動化＋AI）」または既存ECとの連携方針を確定。</span>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-num">02</div>
+              <div class="card-title bi-stack">
+                <span class="zh">盤點商品與客服範本</span>
+                <span class="ja">商品フォーマットとFAQ整理</span>
+              </div>
+              <div class="card-text bi-stack">
+                <span class="zh">提供 5–10 張歷史商品照、定價與毛利規則及最常被問的 15 個顧客問題。</span>
+                <span class="ja">過去の商品写真5〜10枚、価格・粗利ルール、よくある質問15件を共有。</span>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-num">03</div>
+              <div class="card-title bi-stack">
+                <span class="zh">確認 LINE 官方帳號權限</span>
+                <span class="ja">LINE公式アカウント準備</span>
+              </div>
+              <div class="card-text bi-stack">
+                <span class="zh">準備 LINE OA（啟用 Messaging API）與專屬管理群組，開始串接測試。</span>
+                <span class="ja">LINE公式アカウント（Messaging API有効化）と社内テスト環境を準備。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-footer">
+            <div class="bi-stack">
+              <span class="zh" style="font-size:15px;font-weight:700;">準備好打造自動化日本商品銷售引擎了嗎？</span>
+              <span class="ja" style="font-size:13.5px;color:#CBD5E1;">次世代の自動化・日本商品販売コミュニティを一緒にスタートしましょう。</span>
+            </div>
+            <div style="background:var(--line-green);color:#FFFFFF;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;white-space:nowrap;">
+              <span class="bi-inline"><span class="zh">2 週上線 MVP</span><span class="ja">最短2週間で稼働</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+      <div class="nav-hint">← / → or Space to navigate · Press O for overview</div>
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn">← Prev</button>
+        <div class="slide-counter" id="slideCounter">1 / 12</div>
+        <button class="nav-btn" id="nextBtn">Next →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Overview Modal -->
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true">
+    <div class="overview-panel">
+      <div class="overview-head">
+        <strong class="bi-inline"><span class="zh">投影片總覽（點擊跳轉）</span><span class="ja">スライド一覧（クリックで移動）</span></strong>
+        <button class="icon-btn" id="closeOverviewBtn">✕</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const openOverviewBtn = document.getElementById('openOverviewBtn');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+
+      function renderSlide(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        counter.textContent = `${current + 1} / ${total}`;
+        progressFill.style.width = `${((current + 1) / total) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+        updateOverviewHighlight();
+      }
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'overview-item' + (i === current ? ' current' : '');
+          btn.innerHTML = `
+            <div style="font-size:11px;font-weight:700;color:var(--line-green-dark);margin-bottom:4px;">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--indigo);" class="bi-stack">
+              <span class="zh">${s.dataset.titleZh || ''}</span>
+              <span class="ja">${s.dataset.titleJa || ''}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            renderSlide(i);
+            overviewModal.classList.remove('open');
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function updateOverviewHighlight() {
+        const items = overviewGrid.querySelectorAll('.overview-item');
+        items.forEach((el, i) => el.classList.toggle('current', i === current));
+      }
+
+      prevBtn.addEventListener('click', () => renderSlide(current - 1));
+      nextBtn.addEventListener('click', () => renderSlide(current + 1));
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.setLang;
+          document.body.setAttribute('data-lang', mode);
+          langBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      openOverviewBtn.addEventListener('click', () => {
+        overviewModal.classList.add('open');
+      });
+
+      closeOverviewBtn.addEventListener('click', () => {
+        overviewModal.classList.remove('open');
+      });
+
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) overviewModal.classList.remove('open');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          overviewModal.classList.remove('open');
+          return;
+        }
+        if (overviewModal.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          renderSlide(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderSlide(current - 1);
+        } else if (e.key === 'Home') {
+          renderSlide(0);
+        } else if (e.key === 'End') {
+          renderSlide(total - 1);
+        } else if (e.key.toLowerCase() === 'o') {
+          overviewModal.classList.add('open');
+        }
+      });
+
+      buildOverview();
+      renderSlide(0);
+    })();
+  </script>
+</body>
+</html>
